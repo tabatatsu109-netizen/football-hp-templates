@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>会則 | 八ヶ岳グランデFC</title>
+  <meta name="description" content="八ヶ岳グランデフットボールクラブの会則です。入会前に必ずお読みください。">
+  <meta property="og:title" content="会則 | 八ヶ岳グランデFC">
+  <meta property="og:description" content="八ヶ岳グランデフットボールクラブの会則です。入会前に必ずお読みください。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://grande.no-football.jp/deployments/grande/assets/logo.png">
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -154,8 +159,9 @@
     var mobileNav = document.getElementById('mobile-nav');
     document.getElementById('hamburger-btn').addEventListener('click', function(){ mobileNav.classList.add('open'); });
     document.getElementById('mobile-nav-close').addEventListener('click', function(){ mobileNav.classList.remove('open'); });
+    // 入会申込の前に読めるよう、このページはログイン不要。未ログイン時は会員専用ページへの移動リンクを隠す
     if (!localStorage.getItem('memberLoggedIn')) {
-      window.location.href = 'members.html';
+      document.querySelectorAll('main a[href="documents.html"], main a[href="doc-parents.html"]').forEach(function(a){ a.style.display = 'none'; });
     }
     ConfigLoader.apply({ pageTitle: '会則' });
   </script>

@@ -158,6 +158,18 @@
     function openDetail(id){ detailId = id; view = 'detail'; render(); }
     function backToList(){ view = 'list'; render(); }
 
+    function gmails(d){ return [d.gmail1, d.gmail2].filter(Boolean); }
+    function gmailText(d){ return d.noGmail ? '持っていない' : gmails(d).join(' / '); }
+    function copyGmail(id, btn){
+      var r = records.find(function(x){ return x.id === id; });
+      if (!r) return;
+      var text = gmails(r).join(', ');
+      navigator.clipboard.writeText(text).then(function(){
+        btn.textContent = '✓ コピーしました';
+        setTimeout(function(){ btn.textContent = '📅 Gmailをコピー'; }, 2000);
+      }).catch(function(){ window.prompt('下のアドレスをコピーしてください', text); });
+    }
+
     function sheetHtml(d){
       var age = d.age != null ? d.age : '';
       return '' +
@@ -176,6 +188,7 @@
           '<tr><th>自宅電話</th><td style="width:40mm;"><span class="sh-val">' + esc(d.telHome) + '</span></td><th style="width:24mm;">携帯(保護者)</th><td><span class="sh-val">' + esc(d.telParent) + '</span></td></tr>' +
           '<tr><th>携帯(本人)</th><td><span class="sh-val">' + esc(d.telPlayer) + '</span></td><th>メール(保護者)</th><td><span class="sh-val">' + esc(d.mailParent) + '</span></td></tr>' +
           '<tr><th>メール(本人)</th><td><span class="sh-val">' + esc(d.mailPlayer) + '</span></td><th>緊急時連絡先</th><td><span class="sh-val">' + esc([d.emg1, d.emg2].filter(Boolean).join(' / ')) + '</span></td></tr>' +
+          '<tr><th style="font-size:8.5px;">カレンダー用<br>Gmail</th><td colspan="3"><span class="sh-val">' + esc(gmailText(d)) + '</span></td></tr>' +
           '<tr><th>保護者名</th><td><span class="sh-val">' + esc(d.parent) + '</span></td><th>保護者様職業</th><td><span class="sh-val">' + esc(d.job) + '</span></td></tr></table>' +
           '<table class="sh sh-sec sh-small"><tr><th style="width:18mm;">家族構成</th><td colspan="3">' + esc((d.family||[]).join('  ')) + '</td></tr>' +
           '<tr><th style="font-size:8.5px;">特記事項</th><td colspan="3" class="sh-free"><span class="sh-val" style="font-size:10px;font-weight:400;">' + esc(d.notes) + '</span></td></tr>' +
@@ -183,7 +196,7 @@
           '<div class="sh-agree">八ヶ岳グランデフットボールクラブ 代表 田畑雅宏 殿<br>当クラブ会則を承諾の上、入会申し込みいたします。<br>' +
             '申込日:<span class="line" style="min-width:36mm;">' + esc(jpDate(d.date)) + '</span><br>' +
             '入会者氏名:<span class="line">' + esc(d.name) + '</span><br>' +
-            '保護者氏名:<span class="line">' + esc(d.sign) + '</span><span class="sh-in">印</span>' +
+            '保護者氏名:<span class="line">' + esc(d.sign) + '</span>' +
           '</div>' +
           '<img class="sh-foot-logo" src="../assets/logo2.png" alt="">' +
         '</div></div>';
@@ -197,6 +210,7 @@
         '<div class="adm-detail-actions">' +
           '<button class="adm-btn" onclick="toggleStatus(\'' + d.id + '\')">' + esc(nextStatus) + 'にする</button>' +
           '<button class="adm-btn adm-btn--ghost" onclick="window.print()">🖨 印刷・PDF保存</button>' +
+          (gmails(d).length ? '<button class="adm-btn adm-btn--ghost" onclick="copyGmail(\'' + d.id + '\', this)">📅 Gmailをコピー</button>' : '') +
         '</div>' +
         sheetHtml(d);
     }

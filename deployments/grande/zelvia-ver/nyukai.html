@@ -313,6 +313,15 @@
               <label class="jform-label">メール(本人)</label>
               <input class="jform-input" type="email" id="f_mail_player">
             </div>
+            <div class="jform-group">
+              <label class="jform-label" for="f_gmail1">Googleカレンダー閲覧用 Gmailアドレス <span class="req">必須</span></label>
+              <p class="jform-hint" style="margin:0 0 8px;">練習・試合の予定はGoogleカレンダーで共有します。予定を見る方のGmailアドレスを入力してください。</p>
+              <input class="jform-input" type="email" id="f_gmail1" placeholder="1人目 例)example@gmail.com" autocomplete="off" style="margin-bottom:8px;">
+              <input class="jform-input" type="email" id="f_gmail2" placeholder="2人目(任意) 例)お父さん・お母さんなど" aria-label="Gmailアドレス 2人目(任意)" autocomplete="off">
+              <label style="display:flex; gap:10px; align-items:center; min-height:44px; margin-top:4px; font-size:14px;">
+                <input type="checkbox" id="f_nogmail" style="width:18px; height:18px;"> Gmailアドレスを持っていない
+              </label>
+            </div>
             <div class="jform-row">
               <div class="jform-group">
                 <label class="jform-label">緊急時連絡先 1</label>
@@ -375,7 +384,7 @@
             <div class="jform-group">
               <label class="jform-label">保護者氏名(署名) <span class="req">必須</span></label>
               <input class="jform-input" type="text" id="f_sign" placeholder="保護者名を入力してください">
-              <p class="jform-hint">紙の申込書の「保護者氏名 印」にあたります</p>
+              <p class="jform-hint">お名前の入力が署名の代わりになります。印鑑は必要ありません</p>
             </div>
             <div class="jform-group">
               <label style="display:flex; gap:10px; align-items:flex-start; font-size:14px; font-weight:700; line-height:1.9;">
@@ -435,6 +444,7 @@
                   <th>メール(本人)</th><td><span class="sh-val" id="s_mail_player"></span></td>
                   <th>緊急時連絡先</th><td><span class="sh-val" id="s_emg"></span></td>
                 </tr>
+                <tr><th style="font-size:8.5px;">カレンダー用<br>Gmail</th><td colspan="3"><span class="sh-val" id="s_gmail"></span></td></tr>
                 <tr>
                   <th>保護者名</th><td><span class="sh-val" id="s_parent"></span></td>
                   <th>保護者様職業</th><td><span class="sh-val" id="s_job"></span></td>
@@ -450,7 +460,7 @@
                 当クラブ会則を承諾の上、入会申し込みいたします。<br>
                 申込日:<span class="line" id="s_date" style="min-width:36mm;"></span><br>
                 入会者氏名:<span class="line" id="s_name2"></span><br>
-                保護者氏名:<span class="line" id="s_sign"></span><span class="sh-in">印</span>
+                保護者氏名:<span class="line" id="s_sign"></span>
               </div>
               <img class="sh-foot-logo" src="../assets/logo2.png" alt="">
             </div>
@@ -478,10 +488,10 @@
             </p>
             <p class="tk-text">
               お申し込みありがとうございます。<br>
-              下のボタンから<strong>申込書を印刷し、保護者欄にご署名・押印のうえ担当コーチへお渡しください。</strong>
+              <strong>お申し込みはこれで完了です。</strong>印刷や押印、書類のご提出は必要ありません。
             </p>
             <div class="doc-btns" style="justify-content:center; margin-top:24px;">
-              <button type="button" class="wiz-btn" onclick="printSheet()">🖨 申込書を印刷する</button>
+              <button type="button" class="wiz-btn" onclick="printSheet()">🖨 控えを印刷・PDF保存する</button>
               <a href="index.html" class="doc-btn">トップへ戻る</a>
             </div>
 
@@ -492,65 +502,24 @@
                   <div class="next-step-num">✓</div>
                   <div class="next-step-body">
                     <div class="next-step-head">① 入会申込書の送信</div>
-                    <p class="next-step-text">完了しました。印刷した申込書を担当コーチへお渡しください。</p>
+                    <p class="next-step-text">完了しました。</p>
                   </div>
                 </div>
                 <div class="next-step">
                   <div class="next-step-num">2</div>
                   <div class="next-step-body">
-                    <div class="next-step-head">② 用具のご注文</div>
-                    <p class="next-step-text">「会員ページ」からユニフォーム等をご注文いただけます。<br>ログインID：<strong>corazon</strong>　パスワード：<strong>grande</strong></p>
-                    <a href="members.html" class="doc-btn" style="margin-top:10px; padding:9px 22px; font-size:12.5px;">会員ページへ →</a>
+                    <div class="next-step-head">② 入会後ガイドを開く</div>
+                    <p class="next-step-text">会費のお支払い、用具のご注文、カレンダーの登録、担当コーチの連絡先をまとめています。会員ページからもいつでも見られます。</p>
+                    <a href="start-guide.html" id="guideLink" class="wiz-btn" style="display:inline-block; margin-top:12px; text-decoration:none;">入会後ガイドを開く →</a>
                   </div>
                 </div>
                 <div class="next-step">
                   <div class="next-step-num">3</div>
                   <div class="next-step-body">
-                    <div class="next-step-head">③ 月謝・入会金・年会費のお手続き</div>
-                    <p class="next-step-text">初月は入会金・年会費・月会費を封筒に入れて監督へお渡しください(ジュニアから昇格の選手は入会金不要)。</p>
-                    <div style="overflow-x:auto;margin:10px 0;">
-                      <table class="club-table fee-table">
-                        <tr><th>カテゴリー</th><th>月謝</th><th>年会費</th><th>入会金</th></tr>
-                        <tr><td>ジュニアユース<br><small>中学生（U-15）</small></td><td>12,000円／月</td><td>12,000円</td><td>12,000円<br><small>新規入会者のみ</small></td></tr>
-                        <tr><td>ジュニア（4〜6年生）</td><td>9,000円／月</td><td>9,000円</td><td>10,000円<br><small>新規入会者のみ</small></td></tr>
-                        <tr><td>ジュニア（1〜3年生）</td><td>6,000円／月</td><td>6,000円</td><td>10,000円<br><small>新規入会者のみ</small></td></tr>
-                      </table>
-                    </div>
-                    <p class="next-step-text">
-                      翌月以降のお支払い方法は、カテゴリーにより異なります。<br>
-                      ・<strong>ジュニア</strong>：現金 ／ 山梨中央銀行の口座振替 ／ 振込<br>
-                      ・<strong>ジュニアユース</strong>：山梨中央銀行の口座振替 ／ 振込
-                    </p>
-                    <p class="next-step-text">
-                      <strong>【口座振替をご希望の場合】</strong><br>
-                      山梨中央銀行の窓口で「預金口座振替払いに関する届出書」をお受け取りいただき、必要事項をご記入のうえご提出ください。委託企業名は「合同会社no football」、料金等の種類は「グランデ会費」、契約者名義は選手名でご記入ください。受け取った「お客様控え」を、各カテゴリー担当コーチにお渡しください。
-                    </p>
-                    <a href="../assets/koza-furikae-sample.jpg" target="_blank" style="display:block;max-width:320px;margin:6px 0 10px;">
-                      <img src="../assets/koza-furikae-sample.jpg" alt="預金口座振替依頼書 記入例" style="width:100%;border-radius:8px;border:1px solid #ddd;">
-                      <p style="font-size:11.5px;color:var(--ink-sub,#889);margin-top:4px;">↑ 記入例(タップで拡大表示)</p>
-                    </a>
-                    <p class="next-step-text">
-                      <strong>【振込をご希望の場合】</strong><br>
-                      山梨中央銀行 小淵沢支店　普通預金 497175<br>
-                      口座名義：ノーフットボール（合同会社nofootball）
-                    </p>
+                    <div class="next-step-head">③ 会員ページのログイン情報を控える</div>
+                    <p class="next-step-text">用具のご注文などで使います。この画面を保存しておいてください。<br>ログインID：<strong>corazon</strong>　パスワード：<strong>grande</strong></p>
+                    <a href="members.html" class="doc-btn" style="margin-top:10px; padding:9px 22px; font-size:12.5px;">会員ページへ →</a>
                   </div>
-                </div>
-              </div>
-
-              <div class="next-contacts">
-                <p class="next-contacts-title">ログイン情報・ご不明点はこちらへ</p>
-                <div class="next-contacts-grid">
-                  <a href="tel:08095483411" class="next-contact">
-                    <div class="next-contact-label">ジュニア(U-12)担当</div>
-                    <div class="next-contact-name">林 那央斗</div>
-                    <div class="next-contact-tel">📞 080-9548-3411</div>
-                  </a>
-                  <a href="tel:08066636011" class="next-contact">
-                    <div class="next-contact-label">ジュニアユース(U-15)担当</div>
-                    <div class="next-contact-name">田畑</div>
-                    <div class="next-contact-tel">📞 080-6663-6011</div>
-                  </a>
                 </div>
               </div>
             </div>
@@ -658,10 +627,33 @@
         if (!document.querySelector('.f_category:checked')) { alert('申込カテゴリーを選択してください'); return false; }
         return need('f_name','氏名') && need('f_kana','ふりがな') && need('f_birth','生年月日');
       }
-      if (n === 2) { return need('f_addr','住所') && need('f_tel_parent','携帯(保護者)') && need('f_mail_parent','メール(保護者)'); }
+      if (n === 2) { return need('f_addr','住所') && need('f_tel_parent','携帯(保護者)') && need('f_mail_parent','メール(保護者)') && checkGmail(); }
       if (n === 3) { return need('f_parent','保護者名'); }
       return true;
     }
+
+    // ── カレンダー閲覧用Gmail ──
+    function gmailVal(id) {
+      if (document.getElementById('f_nogmail').checked) return '';
+      // 全角で入力された英数字・記号を半角に直す
+      return v(id).replace(/[！-～]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/\s/g, '').toLowerCase();
+    }
+    function checkGmail() {
+      if (document.getElementById('f_nogmail').checked) return true;
+      var ids = ['f_gmail1', 'f_gmail2'];
+      for (var i = 0; i < ids.length; i++) {
+        var el = document.getElementById(ids[i]);
+        var g = gmailVal(ids[i]);
+        if (!g && i === 0) { alert('カレンダー閲覧用のGmailアドレスを入力してください。\nお持ちでない場合は「Gmailアドレスを持っていない」にチェックしてください。'); el.focus(); return false; }
+        if (g && !/^[a-z0-9._+-]+@gmail\.com$/.test(g)) { alert((i + 1) + '人目のGmailアドレスをご確認ください。\n「@gmail.com」で終わるアドレスを入力してください。'); el.focus(); return false; }
+        el.value = g;
+      }
+      return true;
+    }
+    document.getElementById('f_nogmail').addEventListener('change', function(){
+      document.getElementById('f_gmail1').disabled = this.checked;
+      document.getElementById('f_gmail2').disabled = this.checked;
+    });
 
     // ── 家族構成行 ──
     var famCount = 0;
@@ -742,6 +734,7 @@
         zip: v('f_zip'), addr: v('f_addr'),
         telHome: v('f_tel_home'), telParent: v('f_tel_parent'), telPlayer: v('f_tel_player'),
         mailParent: v('f_mail_parent'), mailPlayer: v('f_mail_player'),
+        gmail1: gmailVal('f_gmail1'), gmail2: gmailVal('f_gmail2'), noGmail: document.getElementById('f_nogmail').checked,
         emg1: v('f_emg1'), emg2: v('f_emg2'),
         parent: v('f_parent'), job: v('f_job'), family: fam,
         notes: v('f_notes'), hope: v('f_hope'),
@@ -769,6 +762,7 @@
       put('s_tel_player', d.telPlayer);
       put('s_mail_parent', d.mailParent);
       put('s_mail_player', d.mailPlayer);
+      put('s_gmail', d.noGmail ? '持っていない' : [d.gmail1, d.gmail2].filter(Boolean).join(' / '));
       put('s_emg', [d.emg1, d.emg2].filter(Boolean).join(' / '));
       put('s_parent', d.parent);
       put('s_job', d.job);
@@ -788,6 +782,19 @@
     function printSheet(){ fillSheet(); window.print(); }
 
     // ── 送信 (Formspree) ──
+    // カテゴリー別に届け先を分けるときは、Formspreeで作ったフォームIDを '' の中に入れる(空欄は共通の届け先へ送る)
+    var DEFAULT_FORM_ID = 'mqejrbge';
+    var FORM_IDS = {
+      'ジュニアユース(U-15)': '',
+      'ジュニア(U-12)': '',
+      'グランデスクール': '',
+      'グランデメセタ': '',
+      'グランデメセタサッカースクール': ''
+    };
+    var CAT_KEYS = {
+      'ジュニアユース(U-15)': 'jy', 'ジュニア(U-12)': 'jr', 'グランデスクール': 'school',
+      'グランデメセタ': 'meseta', 'グランデメセタサッカースクール': 'meseta'
+    };
     function sendForm() {
       err('');
       if (!document.querySelector('.f_category:checked')) { err('申込カテゴリーを選択してください。'); return; }
@@ -809,12 +816,16 @@
         '住所: ' + (d.zip ? '〒' + d.zip + ' ' : '') + d.addr,
         '自宅電話: ' + d.telHome, '携帯(保護者): ' + d.telParent, '携帯(本人): ' + d.telPlayer,
         'メール(保護者): ' + d.mailParent, 'メール(本人): ' + d.mailPlayer,
+        'カレンダー閲覧用Gmail: ' + (d.noGmail ? '持っていない' : [d.gmail1, d.gmail2].filter(Boolean).join(' , ')),
         '緊急時連絡先1: ' + d.emg1, '緊急時連絡先2: ' + d.emg2,
         '保護者名: ' + d.parent, '保護者職業: ' + d.job,
         '家族構成: ' + d.family.join(' / '),
         '特記事項: ' + d.notes, '入会の目的・希望: ' + d.hope,
         '申込日: ' + jpDate(d.date), '署名(保護者氏名): ' + d.sign,
-        '会則承諾: 承諾済み'
+        '会則承諾: 承諾済み',
+        '',
+        '▼ 申込書の一覧(スタッフ用)',
+        'https://grande.no-football.jp/deployments/grande/zelvia-ver/nyukai-list.html'
       ];
       var params = new URLSearchParams({
         _subject: '【入会申込書】' + d.name + '(' + d.category + ')',
@@ -827,18 +838,27 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(Object.assign({}, d, { clubId: 'grande', type: 'nyukai', submittedAt: new Date().toISOString(), status: '未確認' }))
       }).catch(function(){});
-      fetch('https://formspree.io/f/mqejrbge', {
+      fetch('https://formspree.io/f/' + (FORM_IDS[d.category] || DEFAULT_FORM_ID), {
         method: 'POST',
         headers: { 'Accept': 'application/json' },
         body: params
       }).then(function(res){
-        if (res.ok) { show(5); }
+        if (res.ok) {
+          document.getElementById('guideLink').href = 'start-guide.html?cat=' + (CAT_KEYS[d.category] || 'jy');
+          show(5);
+        }
         else { throw new Error('bad status'); }
       }).catch(function(){
         btn.disabled = false; btn.textContent = 'この内容で送信する →';
         err('送信に失敗しました。時間をおいて再度お試しいただくか、公式LINEまたはお問い合わせフォームからご連絡ください。');
       });
     }
+
+    // 入会案内で選んだカテゴリーを引き継ぐ(メセタは2種類あるため選んでもらう)
+    (function(){
+      var val = { jy: 'ジュニアユース(U-15)', jr: 'ジュニア(U-12)', school: 'グランデスクール' }[new URLSearchParams(location.search).get('cat')];
+      document.querySelectorAll('.f_category').forEach(function(r){ if (r.value === val) r.checked = true; });
+    })();
 
     show(0);
     ConfigLoader.apply({ pageTitle: 'WEB入会申込書' });
