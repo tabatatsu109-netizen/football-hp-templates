@@ -41,6 +41,8 @@
     /* ── A4申込書プレビュー ── */
     .sheet-scroll { overflow-x: auto; background: var(--bg-gray); border-radius: 10px; padding: clamp(10px, 3vw, 30px); }
     .sheet { width: 210mm; min-height: 290mm; margin: 0 auto; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.18); padding: 12mm 11mm; box-sizing: border-box; color: #111; font-family: 'Noto Sans JP', sans-serif; position: relative; }
+    .gmail-row { display: grid; gap: 6px; margin-bottom: 14px; }
+    @media (min-width: 768px) { .gmail-row { grid-template-columns: 180px 1fr; gap: 10px; margin-bottom: 8px; } }
     .sh-head { display: grid; grid-template-columns: 34mm 1fr 34mm; align-items: start; gap: 4mm; margin-bottom: 5mm; }
     .sh-emblem { width: 30mm; height: auto; }
     .sh-titles { text-align: center; }
@@ -315,9 +317,15 @@
             </div>
             <div class="jform-group">
               <label class="jform-label" for="f_gmail1">Googleカレンダー閲覧用 Gmailアドレス <span class="req">必須</span></label>
-              <p class="jform-hint" style="margin:0 0 8px;">練習・試合の予定はGoogleカレンダーで共有します。予定を見る方のGmailアドレスを入力してください。</p>
-              <input class="jform-input" type="email" id="f_gmail1" placeholder="1人目 例)example@gmail.com" autocomplete="off" style="margin-bottom:8px;">
-              <input class="jform-input" type="email" id="f_gmail2" placeholder="2人目(任意) 例)お父さん・お母さんなど" aria-label="Gmailアドレス 2人目(任意)" autocomplete="off">
+              <p class="jform-hint" style="margin:0 0 8px;">練習・試合の予定はGoogleカレンダーで共有します。予定を見る方を選び、その方のGmailアドレスを入力してください。</p>
+              <div class="gmail-row">
+                <select class="jform-input" id="f_gmail1_who" aria-label="1人目のGmailは誰のものか"><option value="">どなたのもの？</option><option>父</option><option>母</option><option>祖父</option><option>祖母</option><option>選手本人</option><option>その他</option></select>
+                <input class="jform-input" type="email" id="f_gmail1" placeholder="1人目 例)example@gmail.com" aria-label="Gmailアドレス 1人目" autocomplete="off">
+              </div>
+              <div class="gmail-row">
+                <select class="jform-input" id="f_gmail2_who" aria-label="2人目のGmailは誰のものか"><option value="">どなたのもの？</option><option>父</option><option>母</option><option>祖父</option><option>祖母</option><option>選手本人</option><option>その他</option></select>
+                <input class="jform-input" type="email" id="f_gmail2" placeholder="2人目(任意)" aria-label="Gmailアドレス 2人目(任意)" autocomplete="off">
+              </div>
               <label style="display:flex; gap:10px; align-items:center; min-height:44px; margin-top:4px; font-size:14px;">
                 <input type="checkbox" id="f_nogmail" style="width:18px; height:18px;"> Gmailアドレスを持っていない
               </label>
@@ -647,12 +655,19 @@
         if (!g && i === 0) { alert('カレンダー閲覧用のGmailアドレスを入力してください。\nお持ちでない場合は「Gmailアドレスを持っていない」にチェックしてください。'); el.focus(); return false; }
         if (g && !/^[a-z0-9._+-]+@gmail\.com$/.test(g)) { alert((i + 1) + '人目のGmailアドレスをご確認ください。\n「@gmail.com」で終わるアドレスを入力してください。'); el.focus(); return false; }
         el.value = g;
+        var who = document.getElementById(ids[i] + '_who');
+        if (g && !who.value) { alert((i + 1) + '人目のGmailアドレスがどなたのものか選んでください。'); who.focus(); return false; }
       }
       return true;
     }
+    function gmailText(d, sep) {
+      if (d.noGmail) return '持っていない';
+      return [[d.gmail1, d.gmail1Who], [d.gmail2, d.gmail2Who]].filter(function(x){ return x[0]; })
+        .map(function(x){ return x[0] + (x[1] ? '(' + x[1] + ')' : ''); }).join(sep);
+    }
     document.getElementById('f_nogmail').addEventListener('change', function(){
-      document.getElementById('f_gmail1').disabled = this.checked;
-      document.getElementById('f_gmail2').disabled = this.checked;
+      var off = this.checked;
+      ['f_gmail1', 'f_gmail2', 'f_gmail1_who', 'f_gmail2_who'].forEach(function(id){ document.getElementById(id).disabled = off; });
     });
 
     // ── 家族構成行 ──
@@ -735,6 +750,7 @@
         telHome: v('f_tel_home'), telParent: v('f_tel_parent'), telPlayer: v('f_tel_player'),
         mailParent: v('f_mail_parent'), mailPlayer: v('f_mail_player'),
         gmail1: gmailVal('f_gmail1'), gmail2: gmailVal('f_gmail2'), noGmail: document.getElementById('f_nogmail').checked,
+        gmail1Who: gmailVal('f_gmail1') ? v('f_gmail1_who') : '', gmail2Who: gmailVal('f_gmail2') ? v('f_gmail2_who') : '',
         emg1: v('f_emg1'), emg2: v('f_emg2'),
         parent: v('f_parent'), job: v('f_job'), family: fam,
         notes: v('f_notes'), hope: v('f_hope'),
@@ -762,7 +778,7 @@
       put('s_tel_player', d.telPlayer);
       put('s_mail_parent', d.mailParent);
       put('s_mail_player', d.mailPlayer);
-      put('s_gmail', d.noGmail ? '持っていない' : [d.gmail1, d.gmail2].filter(Boolean).join(' / '));
+      put('s_gmail', gmailText(d, ' / '));
       put('s_emg', [d.emg1, d.emg2].filter(Boolean).join(' / '));
       put('s_parent', d.parent);
       put('s_job', d.job);
@@ -816,7 +832,7 @@
         '住所: ' + (d.zip ? '〒' + d.zip + ' ' : '') + d.addr,
         '自宅電話: ' + d.telHome, '携帯(保護者): ' + d.telParent, '携帯(本人): ' + d.telPlayer,
         'メール(保護者): ' + d.mailParent, 'メール(本人): ' + d.mailPlayer,
-        'カレンダー閲覧用Gmail: ' + (d.noGmail ? '持っていない' : [d.gmail1, d.gmail2].filter(Boolean).join(' , ')),
+        'カレンダー閲覧用Gmail: ' + gmailText(d, ' , '),
         '緊急時連絡先1: ' + d.emg1, '緊急時連絡先2: ' + d.emg2,
         '保護者名: ' + d.parent, '保護者職業: ' + d.job,
         '家族構成: ' + d.family.join(' / '),

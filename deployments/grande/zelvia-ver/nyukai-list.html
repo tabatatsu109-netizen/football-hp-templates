@@ -159,7 +159,11 @@
     function backToList(){ view = 'list'; render(); }
 
     function gmails(d){ return [d.gmail1, d.gmail2].filter(Boolean); }
-    function gmailText(d){ return d.noGmail ? '持っていない' : gmails(d).join(' / '); }
+    function gmailText(d){
+      if (d.noGmail) return '持っていない';
+      return [[d.gmail1, d.gmail1Who], [d.gmail2, d.gmail2Who]].filter(function(x){ return x[0]; })
+        .map(function(x){ return x[0] + (x[1] ? '(' + x[1] + ')' : ''); }).join(' / ');
+    }
     function copyGmail(id, btn){
       var r = records.find(function(x){ return x.id === id; });
       if (!r) return;
