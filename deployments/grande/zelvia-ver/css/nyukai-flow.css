@@ -49,3 +49,6 @@
   .nf-tels { grid-template-columns: 1fr 1fr; }
   .nf-card, .nf-step { padding: 22px 24px; }
 }
+.nf-fee { max-width: 440px; margin: 8px 0 4px; }
+.nf-fee small { color: var(--ink-soft); }
+.nf-step .fee-table { margin: 0; }
