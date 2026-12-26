@@ -304,8 +304,9 @@ const AuroraConnector = (function () {
       return inCategory(m.category);
     });
 
+    // 結果が出た試合も含めて、試合データがある日付＋相手の告知は重ねて出さない
     var matchKeys = {};
-    fromMatches.forEach(function (m) { matchKeys[m.date + '|' + (m.opponent || '')] = true; });
+    matches.forEach(function (m) { matchKeys[m.date + '|' + (m.opponent || '')] = true; });
 
     var fromSchedules = (schedules || [])
       .filter(function (sc) {
@@ -316,8 +317,13 @@ const AuroraConnector = (function () {
       })
       .map(scheduleToMatchShape);
 
+    function timeKey(tm) { return /^\d{1,2}:\d{2}$/.test(tm || '') ? (tm.length === 4 ? '0' + tm : tm) : '99:99'; }
     return fromMatches.concat(fromSchedules)
-      .sort(function (a, b) { return (toDate(a.date) || 0) - (toDate(b.date) || 0); })[0] || null;
+      .sort(function (a, b) {
+        var dd = (toDate(a.date) || 0) - (toDate(b.date) || 0);
+        if (dd) return dd;
+        return timeKey(a.time) < timeKey(b.time) ? -1 : timeKey(a.time) > timeKey(b.time) ? 1 : 0;
+      })[0] || null;
   }
 
   function nextMatchCardHTML(cat, next) {

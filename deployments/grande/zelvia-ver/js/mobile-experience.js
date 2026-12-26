@@ -102,7 +102,9 @@
         todayList.push({ date: m.date, time: m.time || '', opponent: m.opponent || '', comp: m.competitionName || m.competition || m.type || '', category: m.category || '', matchId: m.id || null });
       }
     });
-    todayList.sort(function (a, b) { return (a.time || '99:99') < (b.time || '99:99') ? -1 : 1; });
+    /* "9:30" と "11:00" を正しく並べるため HH:MM にそろえて比較 */
+    function timeKey(tm) { return /^\d{1,2}:\d{2}$/.test(tm || '') ? (tm.length === 4 ? '0' + tm : tm) : '99:99'; }
+    todayList.sort(function (a, b) { return timeKey(a.time) < timeKey(b.time) ? -1 : 1; });
 
     /* 今日の試合の公開済み結果を探す */
     function findTodayResult(t) {
@@ -117,10 +119,14 @@
     }
 
     if (todayList.length > 0) {
-      var t = todayList[0];
-      var done = findTodayResult(t);
-      if (done) { renderMdayResult(host, done); return; }
-      renderMdayToday(host, t);
+      /* 1日に複数試合あるときは、結果が出ている中で一番遅い試合（最新の結果）を出す */
+      var latestDone = null;
+      todayList.forEach(function (t) {
+        var d = findTodayResult(t);
+        if (d) latestDone = d;
+      });
+      if (latestDone) { renderMdayResult(host, latestDone); return; }
+      renderMdayToday(host, todayList[0]);
       return;
     }
 
